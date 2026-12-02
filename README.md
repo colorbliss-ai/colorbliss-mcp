@@ -2,6 +2,8 @@
 
 Make printable coloring pages with [ColorBliss](https://colorbliss.com/) right from your chat.
 
+Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.colorbliss) as `com.colorbliss/colorbliss`.
+
 Ask your assistant to draw a page, find one you’ve saved, or collect images from a chat into a coloring book. ColorBliss hosts the MCP server; there’s nothing to install from this repository.
 
 ## Connect
