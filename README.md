@@ -70,13 +70,13 @@ Select only the permissions you need. For a first connection check, grant `accou
 
 ## Try it
 
-> Make a coloring page of a little dinosaur holding a sword. Give me the PNG when it’s ready.
+> Make a coloring page of a young witch riding her bicycle down a village street. Draw it in a whimsical anime style and give me the PNG when it’s ready.
 
-<img src="examples/little-dino.png" width="280" alt="Printable black-and-white page of a little dinosaur holding a sword">
+<img src="examples/bicycle-witch.png" width="280" alt="A young witch in a pointed hat rides a bicycle with a wicker basket past village houses.">
 
-Example output from the [ColorBliss gallery](https://colorbliss.com/ai-coloring-page-generator), for the prompt “Little Dino holding a sword.” This is the page itself, not a screenshot of an MCP client.
+Example coloring page from the [ColorBliss homepage](https://colorbliss.com/).
 
-> Save the coloring page I made in this chat to a folder called Space Adventures. How many more pages do I need before I can print the book?
+> Save the coloring page I made in this chat to a folder called Village Adventures. How many more pages do I need before I can print the book?
 
 ## Limits and pricing
 
