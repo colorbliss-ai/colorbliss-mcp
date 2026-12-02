@@ -1,15 +1,36 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.colorbliss-ai/colorbliss",
+  "name": "com.colorbliss/colorbliss",
   "title": "ColorBliss",
   "description": "Make printable coloring pages with ColorBliss right from your chat.",
   "version": "0.1.0",
-  "websiteUrl": "https://colorbliss.com/",
+  "websiteUrl": "https://colorbliss.com",
+  "icons": [
+    {
+      "src": "https://colorbliss.com/favicon/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/colorbliss-ai/colorbliss-mcp",
     "source": "github"
   },
   "remotes": [
-    { "type": "streamable-http", "url": "https://colorbliss.com/api/mcp" }
+    {
+      "type": "streamable-http",
+      "url": "https://colorbliss.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Leave unset to sign in with ColorBliss. For API-key access, use a scoped ColorBliss key.",
+          "isRequired": false,
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": { "isRequired": false, "isSecret": true }
+          }
+        }
+      ]
+    }
   ]
 }
