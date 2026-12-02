@@ -1,0 +1,89 @@
+# ColorBliss MCP
+
+Make printable coloring pages with [ColorBliss](https://colorbliss.com/) right from your chat.
+
+Ask your assistant to draw a page, find one you’ve saved, or collect images from a chat into a coloring book. ColorBliss hosts the MCP server; there’s nothing to install from this repository.
+
+## Connect
+
+**Access is in beta.** You need a ColorBliss account with MCP access. The setups below are configuration examples, not a list of tested clients. If your client asks for a transport, choose **Streamable HTTP**.
+
+**Claude Desktop:** Open [Connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), add a custom remote connector named `ColorBliss`, and paste this URL. Choose Connect, sign in to ColorBliss, and review the permissions. Use the connector settings, not the local desktop JSON file.
+
+```text
+https://colorbliss.com/api/mcp
+```
+
+**ChatGPT:** Where your plan and workspace allow custom apps, open Settings → Apps, enable developer mode in advanced settings if needed, and create an app with these values. Complete the ColorBliss sign-in when prompted.
+
+```text
+Name: ColorBliss
+MCP server URL: https://colorbliss.com/api/mcp
+Authentication: OAuth
+```
+
+**Cursor:** For the API-key preview, create a scoped key in ColorBliss Settings → API keys and set `COLORBLISS_API_KEY` in the environment that starts Cursor. Merge this entry into `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "colorbliss": {
+      "url": "https://colorbliss.com/api/mcp",
+      "headers": { "Authorization": "Bearer ${env:COLORBLISS_API_KEY}" }
+    }
+  }
+}
+```
+
+**VS Code:** Merge the following into `.vscode/mcp.json`, start the server, and enter your scoped ColorBliss key at the password prompt. The key itself stays out of the file.
+
+```json
+{
+  "inputs": [
+    { "id": "colorblissKey", "type": "promptString", "description": "ColorBliss API key", "password": true }
+  ],
+  "servers": {
+    "colorbliss": {
+      "type": "http",
+      "url": "https://colorbliss.com/api/mcp",
+      "headers": { "Authorization": "Bearer ${input:colorblissKey}" }
+    }
+  }
+}
+```
+
+Select only the permissions you need. For a first connection check, grant `account:read` and ask “How many ColorBliss credits do I have?” This reads your balance without spending credits. Never paste an API key into chat.
+
+## What it does
+
+| Tool | What to give it and what you get back |
+| --- | --- |
+| `get_account` | No inputs. Check your API access, credit balance, and generation costs. |
+| `list_styles` | Browse built-in and personal styles; use `limit` and `cursor` to page through the list. |
+| `create_coloring_page` | Give it a `prompt` and a new `request_id` (UUID) to start one page. Optionally choose `style`, `quality`, `aspect_ratio`, and `prompt_improver`. Reuse the same ID if you retry. |
+| `get_job` | Pass either `request_id` or `job_id` to check a generation and get its PNG link when ready. |
+| `search_pages` | Find your saved pages by optional `query`, with `limit` and `cursor` for pagination. |
+| `get_page` | Pass a saved `page_id` to get a fresh five-minute PNG download link. |
+| `create_folder` | Give it a `folder_name` to create or reuse a folder, a `folder_id` to select one, or neither to use today’s chat folder. |
+| `import_image` | Save a chat image using `image.download_url` and `image.file_id`; optionally choose a destination by `folder_id` or `folder_name`. |
+| `get_folder_status` | Pass either `folder_id` or `slug` to check the page count and see whether the book is ready to order. |
+
+## Try it
+
+> Make a coloring page of a little dinosaur holding a sword. Give me the PNG when it’s ready.
+
+<img src="examples/little-dino.png" width="280" alt="Printable black-and-white page of a little dinosaur holding a sword">
+
+Example output from the [ColorBliss gallery](https://colorbliss.com/ai-coloring-page-generator), for the prompt “Little Dino holding a sword.” This is the page itself, not a screenshot of an MCP client.
+
+> Save the coloring page I made in this chat to a folder called Space Adventures. How many more pages do I need before I can print the book?
+
+## Limits and pricing
+
+Importing chat images and organizing folders do not spend generation credits. With four or more pages in a folder, you can follow its order link to choose print options and check out on the ColorBliss website.
+
+Generating a new page requires API access (Business, Ultra, or approved partner access) and uses credits based on style and quality. Check `get_account` before generating or see [ColorBliss pricing](https://colorbliss.com/pricing). Refreshing a saved PNG link does not generate or charge again.
+
+## Support and privacy
+
+Email [help@colorbliss.com](mailto:help@colorbliss.com) for beta access or connection help. Your assistant can access only the ColorBliss account and permissions you authorize. Revoke an OAuth connection in Settings → MCP connections, or revoke an API key in Settings → API keys. See the [ColorBliss privacy policy](https://colorbliss.com/privacy).
