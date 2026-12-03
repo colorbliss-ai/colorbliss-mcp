@@ -69,6 +69,12 @@ Select only the permissions you need. For a first connection check, grant `accou
 | `create_folder` | Give it a `folder_name` to create or reuse a folder, a `folder_id` to select one, or neither to use today’s chat folder. |
 | `import_image` | Save a chat image using `image.download_url` and `image.file_id`; optionally choose a destination by `folder_id` or `folder_name`. |
 | `get_folder_status` | Pass either `folder_id` or `slug` to check the page count and see whether the book is ready to order. |
+| `create_custom_style` | Give it a `name`, a PNG or JPEG reference `image` (up to 4 MB), and a `request_id` to create a reusable style. Requires a plan that includes custom styles. |
+| `convert_photo` | Give it one attached `image` and a `request_id` to queue a photo-to-coloring-page conversion. Reuse the same ID if you retry. |
+| `get_photo_conversion` | Pass the conversion’s `request_id` to check progress and get a fresh five-minute PNG link when it’s ready. |
+| `convert_photos` | Give it up to 50 attached `images` and a `request_id` to queue a batch. Requires a plan that includes bulk photo conversion and uses credits per photo. Reuse the same ID if you retry. |
+| `get_photo_batch` | Pass the batch’s `request_id` to see each photo’s progress and saved `page_id`. Use `get_page` with that ID for a download link. |
+| `submit_feedback` | Give it a `category` and describe `what_happened` to report a problem to ColorBliss. Limited to three reports per account per day; no credits used. |
 
 ## Try it
 
@@ -84,7 +90,7 @@ Example coloring page from the [ColorBliss homepage](https://colorbliss.com/).
 
 Importing chat images and organizing folders do not spend generation credits. With four or more pages in a folder, you can follow its order link to choose print options and check out on the ColorBliss website.
 
-Generating a new page requires API access (Business, Ultra, or approved partner access) and uses credits based on style and quality. Check `get_account` before generating or see [ColorBliss pricing](https://colorbliss.com/pricing). Refreshing a saved PNG link does not generate or charge again.
+Generating a page from a prompt or converting a photo uses credits. Paid REST API eligibility is separate from MCP access: prompt generation in MCP uses your account’s credits regardless of plan. Check `get_account` for your balance and prompt-generation costs, or see [ColorBliss pricing](https://colorbliss.com/pricing). Refreshing a saved PNG link does not generate or charge again.
 
 ## Support and privacy
 
