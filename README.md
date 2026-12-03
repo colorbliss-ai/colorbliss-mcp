@@ -8,7 +8,7 @@ Ask your assistant to draw a page, find one you’ve saved, or collect images fr
 
 ## Connect
 
-**Access is in beta.** You need a ColorBliss account with MCP access. The setups below are configuration examples, not a list of tested clients. If your client asks for a transport, choose **Streamable HTTP**.
+You can list the tool catalog without signing in. **Tool use is in beta** and requires a ColorBliss account with MCP access and an OAuth connection or a scoped API key. The setups below are configuration examples, not a list of tested clients. If your client asks for a transport, choose **Streamable HTTP**.
 
 **Claude Desktop:** Open [Connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), add a custom remote connector named `ColorBliss`, and paste this URL. Choose Connect, sign in to ColorBliss, and review the permissions. Use the connector settings, not the local desktop JSON file.
 
